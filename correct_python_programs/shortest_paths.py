@@ -1,7 +1,7 @@
 
 def shortest_paths(source, weight_by_edge):
     weight_by_node = {
-        v: float('inf') for u, v in weight_by_edge
+        node: float('inf') for edge in weight_by_edge for node in edge
     }
     weight_by_node[source] = 0
 
