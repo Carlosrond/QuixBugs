@@ -1,8 +1,15 @@
-from heapq import *
+from heapq import heapify, heappop, heappush
+
+
+class _Entry(tuple):
+    """Order (distance, node) pairs by distance alone, even on ties."""
+
+    def __lt__(self, other):
+        return self[0] < other[0]
+
 
 def shortest_path_length(length_by_edge, startnode, goalnode):
-    unvisited_nodes = [] # FibHeap containing (node, distance) pairs
-    heappush(unvisited_nodes, (0, startnode))
+    unvisited_nodes = [_Entry((0, startnode))]
     visited_nodes = set()
 
     while len(unvisited_nodes) > 0:
@@ -38,10 +45,11 @@ def insert_or_update(node_heap, dist_node):
     for i, tpl in enumerate(node_heap):
         a, b = tpl
         if b == node:
-            node_heap[i] = dist_node #heapq retains sorted property
+            node_heap[i] = _Entry(dist_node)
+            heapify(node_heap)
             return None
 
-    heappush(node_heap, dist_node)
+    heappush(node_heap, _Entry(dist_node))
     return None
 
 """
